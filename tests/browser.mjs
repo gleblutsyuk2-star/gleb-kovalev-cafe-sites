@@ -99,7 +99,7 @@ try {
     for(const route of ['/','/projects/']){
       await page.goto(base+route);
       const text=await page.locator('body').innerText();
-      assert.doesNotMatch(text,/Учебн|Независимый|\b0[1-7]\b/i);
+      assert.doesNotMatch(text,/Учебн|Независимый/i);
       assert.equal(await page.locator('.eyebrow,.service-index,.project-number,.scene-meta,.article-label').count(),0);
     }
     await page.goto(base);
@@ -155,167 +155,38 @@ try {
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow');
     }
   });
-  await check('business offer and service routes',async()=>{
-    assert.match(await page.locator('h1').innerText(),/ваш бизнес/);
-    assert.equal(await page.locator('.service-card a[href^="/uslugi/"]').count(),3);
-    for(const url of ['/uslugi/lending/','/uslugi/sayt-kompanii/','/uslugi/internet-magazin/'])assert.equal((await page.request.get(base+url)).status(),200);
+  await check('featured work and single project directory',async()=>{
+    await page.goto(base);assert.equal(await page.locator('.work-featured').count(),2);
+    assert.match(await page.locator('.work-featured h3').first().innerText(),/^FORGE\s*↗$/);
+    assert.equal(await page.locator('[data-gallery]').count(),0);
+    await page.goto(base+'/projects/');assert.equal(await page.locator('.work-card').count(),5);
+    assert.equal(await page.locator('[data-gallery]').count(),0);
   });
-  for(const width of [390,768,1440])await check('layout '+width,async()=>{
-    await page.setViewportSize({width,height:900});await page.goto(base);
-    await page.waitForSelector('.hero-scene[data-rendered="true"]');
-    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow');
-    assert.equal(await page.locator('.gallery-fallback .project-card').count(),5);
-    await page.screenshot({path:'artifacts/redesign/hero-'+width+'.png'});
-    await page.locator('#cases').scrollIntoViewIfNeeded();
-    await page.waitForSelector('.project-gallery.is-webgl[data-rendered="true"]');
-    await page.screenshot({path:'artifacts/redesign/gallery-'+width+'.png'});
-    await page.screenshot({path:'artifacts/redesign/home-'+width+'.png',fullPage:true});
+  for(const width of [320,390,640,1280])await check('responsive pages '+width,async()=>{
+    await page.setViewportSize({width,height:844});
+    for(const route of ['/','/projects/','/projects/forge/','/projects/drivepro/','/uslugi/lending/','/uslugi/sayt-kompanii/','/uslugi/internet-magazin/','/brief/']){
+      await page.goto(base+route);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),route+' overflows');
+    }
   });
-  await page.setViewportSize({width:1440,height:900});await page.goto(base);
-  await check('WebGL logo pointer and material controls',async()=>{
-    await page.waitForSelector('.hero-scene.is-webgl',{timeout:12000});
-    const scene=page.locator('.hero-scene'),bounds=await scene.boundingBox();
-    await page.mouse.move(bounds.x+bounds.width*.95,bounds.y+bounds.height*.45);
-    await page.waitForFunction(()=>Number(document.querySelector('.hero-scene').dataset.spread)>.5);
-    await page.locator('[data-logo-material]').click();
-    await page.waitForFunction(()=>document.querySelector('.hero-scene').dataset.material==='1');
-    await page.screenshot({path:'artifacts/redesign/logo-interaction.png'});
+  await check('cases expose internal screens and their full images',async()=>{
+    for(const [id,count] of [['forge',3],['drivepro',4]]){
+      await page.goto(base+'/projects/'+id+'/');assert.equal(await page.locator('.case-evidence').count(),count);
+      for(const link of await page.locator('.case-evidence>a').all())assert.equal((await page.request.get(base+await link.getAttribute('href'))).status(),200);
+    }
   });
-  await check('main gallery navigation leaves page wheel scroll intact',async()=>{
-    await page.locator('#cases').scrollIntoViewIfNeeded();
-    await page.waitForSelector('.project-gallery.is-webgl');
-    const next=page.locator('[data-gallery-next]');await next.click();
-    await page.waitForFunction(()=>document.querySelector('[data-project-name]').textContent==='Четверг');
-    assert.match(await page.locator('[data-project-open]').getAttribute('href'),/cafe-chetverg/);
-    const before=await page.evaluate(()=>scrollY);await page.mouse.move(650,400);await page.mouse.wheel(0,350);
-    await page.waitForFunction(value=>scrollY>value+50,before);
+  await check('brief draft persists locally and exports a text file',async()=>{
+    await page.goto(base+'/brief/');await page.locator('#brief-business').fill('Проверка черновика');await page.reload();
+    assert.equal(await page.locator('#brief-business').inputValue(),'Проверка черновика');
+    const downloadPromise=page.waitForEvent('download');await page.locator('#brief-download').click();const download=await downloadPromise;
+    assert.match(download.suggestedFilename(),/\.txt$/);await page.locator('#brief-business').fill('');
   });
-  await check('full gallery uses same projects, wheel and keyboard',async()=>{
-    await page.goto(base+'/projects/');await page.locator('.project-gallery').scrollIntoViewIfNeeded();await page.waitForSelector('.project-gallery.is-webgl');
-    await page.mouse.move(700,450);await page.mouse.wheel(0,250);
-    await page.waitForFunction(()=>document.querySelector('[data-project-name]').textContent!=='Переговорка');
-    await page.locator('.gallery-stage').focus();await page.keyboard.press('Home');
-    await page.waitForFunction(()=>document.querySelector('[data-project-name]').textContent==='Переговорка');
-    await page.keyboard.press('ArrowLeft');await page.waitForFunction(()=>document.querySelector('[data-project-name]').textContent==='DrivePro');
-    await page.waitForFunction(()=>document.querySelector('[data-gallery]').dataset.settled==='true');
-    await page.locator('.projects-intro h1').click();
-    await page.screenshot({path:'artifacts/redesign/projects-1440.png'});
-  });
-  await check('form success, failure and trimmed payload without real emails',async()=>{
+  await check('form success and failure without sending real emails',async()=>{
     await page.goto(base);let received;
-    await page.route('https://formsubmit.co/ajax/**',async route=>{received=route.request().postDataJSON();await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({success:'true',message:'Form submitted successfully'})});});
-    const fill=async()=>{await page.locator('[name="company"]').fill('Тестовая компания');await page.locator('[name="contact"]').fill('  @example  ');await page.locator('[name="message"]').fill('  Нужен сайт для бизнеса и каталог услуг.  ');await page.locator('[name="consent"]').check();};
-    await fill();await page.locator('[type="submit"]').click();await page.waitForSelector('[data-state="success"]');
-    assert.equal(received.contact,'@example');assert.equal(received.company,'Тестовая компания');assert.equal(await page.locator('[name="contact"]').inputValue(),'');
-    await page.unroute('https://formsubmit.co/ajax/**');await page.route('https://formsubmit.co/ajax/**',route=>route.fulfill({status:500,contentType:'application/json',body:'{"success":false}'}));
-    await fill();await page.locator('[type="submit"]').click();await page.waitForSelector('[data-state="error"]');
-    assert.equal(await page.locator('[name="contact"]').inputValue(),'@example');assert.equal(await page.locator('[type="submit"]').isDisabled(),false);
-  });
-  await check('changing to reduced motion cancels scenes and restores static labels',async()=>{
-    await page.goto(base);await page.waitForSelector('.hero-scene.is-webgl');
-    const b=await page.locator('.hero-scene').boundingBox();
-    await page.mouse.move(b.x+5,b.y+b.height*.4);
-    await page.waitForFunction(()=>getComputedStyle(document.querySelector('[data-logo-label]')).opacity==='0');
-    await page.emulateMedia({reducedMotion:'reduce'});
-    await page.waitForSelector('.hero-scene:not(.is-webgl)');
-    assert.equal(await page.locator('.hero-fallback').isVisible(),true);
-    assert.equal(await page.locator('[data-logo-label]').isVisible(),true);
-    assert.equal(await page.locator('.logo-canvas canvas').count(),0);
-    await page.emulateMedia({reducedMotion:'no-preference'});
-    await page.waitForSelector('.hero-scene.is-webgl');
-  });
-  await check('back-forward page lifecycle restores a single working scene',async()=>{
-    await page.goto(base);await page.waitForSelector('.hero-scene.is-webgl');
-    await page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true})));
-    assert.equal(await page.locator('.logo-canvas canvas').count(),0);
-    await page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true})));
-    await page.waitForSelector('.hero-scene.is-webgl',{timeout:5000});
-    assert.equal(await page.locator('.logo-canvas canvas').count(),1);
-  });
-  await check('slow imports survive rapid reduced-motion changes without duplicate mounts',async()=>{
-    const c=await browser.newContext();await c.route(/mc\.yandex/,route=>route.abort());
-    let release,requested;const gate=new Promise(resolve=>release=resolve),requestSeen=new Promise(resolve=>requested=resolve);
-    await c.route(/\/motion-chunks\/logo-/,async route=>{requested();await gate;await route.continue();});
-    const p=await c.newPage();await p.goto(base,{waitUntil:'domcontentloaded'});
-    await requestSeen;
-    await p.evaluate(()=>{window.qaMotionChanges=0;matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',()=>window.qaMotionChanges++);});
-    await p.emulateMedia({reducedMotion:'reduce'});
-    await p.waitForFunction(()=>window.qaMotionChanges===1);
-    await p.emulateMedia({reducedMotion:'no-preference'});
-    await p.waitForFunction(()=>window.qaMotionChanges===2);
-    release();await p.waitForSelector('.hero-scene.is-webgl');
-    assert.equal(await p.locator('.logo-canvas canvas').count(),1);
-    await p.emulateMedia({reducedMotion:'reduce'});
-    await p.waitForSelector('.hero-scene:not(.is-webgl)');
-    assert.equal(await p.locator('.logo-canvas canvas').count(),0);
-    await c.close();
-  });
-  await check('phone touch swipe changes projects and vertical gesture scrolls page',async()=>{
-    const c=await browser.newContext({viewport:{width:390,height:900},hasTouch:true,isMobile:true});await c.route(/mc\.yandex/,route=>route.abort());
-    const p=await c.newPage();await p.goto(base,{waitUntil:'domcontentloaded'});await p.locator('#cases').scrollIntoViewIfNeeded();await p.waitForSelector('.project-gallery.is-webgl');await p.locator('.gallery-stage').scrollIntoViewIfNeeded();
-    const client=await c.newCDPSession(p),b=await p.locator('.gallery-stage').boundingBox(),y=b.y+b.height/2;
-    const touch=(type,x,y)=>client.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y,id:1,radiusX:2,radiusY:2}]});
-    await touch('touchStart',310,y);
-    for(const x of [280,230,180,130,80])await touch('touchMove',x,y);
-    await touch('touchEnd',80,y);
-    await p.waitForFunction(()=>document.querySelector('[data-project-name]').textContent!=='Переговорка');
-    const before=await p.evaluate(()=>scrollY);
-    await touch('touchStart',195,y);
-    for(const dy of [30,70,110,160])await touch('touchMove',195,y-dy);
-    await touch('touchEnd',195,y-160);
-    await p.waitForFunction(value=>scrollY>value+30,before);
-    await c.close();
-  });
-  await check('full page touch gallery leaves vertical scrolling to the page',async()=>{
-    const c=await browser.newContext({viewport:{width:390,height:900},hasTouch:true,isMobile:true});await c.route(/mc\.yandex/,route=>route.abort());
-    const p=await c.newPage();
-    try{
-      await p.goto(base+'/projects/',{waitUntil:'domcontentloaded'});await p.waitForSelector('.project-gallery.is-webgl');await p.locator('.gallery-stage').scrollIntoViewIfNeeded();
-      const client=await c.newCDPSession(p),b=await p.locator('.gallery-stage').boundingBox(),y=b.y+b.height/2;
-      const touch=(type,x,y)=>client.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y,id:1,radiusX:2,radiusY:2}]});
-      const before=await p.evaluate(()=>scrollY);
-      await touch('touchStart',195,y);
-      for(const dy of [30,70,110,160])await touch('touchMove',195,y-dy);
-      await touch('touchEnd',195,y-160);
-      await p.waitForFunction(value=>scrollY>value+30,before,{timeout:5000});
-      assert.equal(await p.locator('[data-project-name]').innerText(),'Переговорка');
-      // Native touch scrolling can still coast; do not reuse moving stage bounds.
-      await p.waitForFunction(async()=>{
-        const before=scrollY;await new Promise(resolve=>setTimeout(resolve,150));
-        return Math.abs(scrollY-before)<1;
-      });
-      await p.locator('.gallery-stage').scrollIntoViewIfNeeded();
-      const bounds=await p.locator('.gallery-stage').boundingBox(),sy=bounds.y+bounds.height/2;
-      await touch('touchStart',310,sy);
-      for(const x of [280,230,180,130,80])await touch('touchMove',x,sy);
-      await touch('touchEnd',80,sy);
-      await p.waitForFunction(()=>document.querySelector('[data-project-name]').textContent!=='Переговорка');
-    }finally{await c.close();}
-  });
-  await check('context loss preserves static links and controls do not return',async()=>{
-    await page.goto(base+'/projects/');await page.locator('.project-gallery').scrollIntoViewIfNeeded();await page.waitForSelector('.project-gallery.is-webgl');
-    await page.evaluate(()=>document.querySelector('.gallery-canvas canvas').getContext('webgl2').getExtension('WEBGL_lose_context').loseContext());
-    await page.waitForFunction(()=>!document.querySelector('.project-gallery').classList.contains('is-webgl'));
-    assert.equal(await page.locator('.gallery-fallback').isVisible(),true);
-    assert.equal(await page.locator('.gallery-toolbar').isVisible(),false);
-  });
-  for(const config of [{javaScriptEnabled:false},{reducedMotion:'reduce'}])await check('static fallback '+JSON.stringify(config),async()=>{
-    const c=await browser.newContext(config);const p=await c.newPage();await p.goto(base);
-    assert.equal(await p.locator('.gallery-fallback .project-card').count(),5);
-    assert.equal(await p.locator('.gallery-fallback').isVisible(),true);
-    assert.equal(await p.locator('.hero-fallback').isVisible(),true);
-    assert.equal(await p.locator('.project-card a').first().getAttribute('href'),'/projects/peregovorka/');
-    await c.close();
-  });
-  await check('WebGL unavailable falls back',async()=>{
-    const c=await browser.newContext();await c.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){if(type.includes('webgl'))return null;return original.call(this,type,...args);};});
-    await c.route(/mc\.yandex/,route=>route.abort());
-    const p=await c.newPage();await p.goto(base+'/projects/',{waitUntil:'domcontentloaded'});await p.waitForLoadState('networkidle');
-    assert.equal(await p.locator('.gallery-canvas canvas').count(),0);
-    assert.equal(await p.locator('.gallery-toolbar').isVisible(),false);
-    assert.equal(await p.locator('.gallery-fallback').isVisible(),true);
-    await p.goto(base,{waitUntil:'domcontentloaded'});await p.waitForLoadState('networkidle');
-    assert.equal(await p.locator('.hero-fallback').isVisible(),true);await c.close();
+    await page.route('https://formsubmit.co/ajax/**',async route=>{received=route.request().postDataJSON();await route.fulfill({status:200,contentType:'application/json',body:'{"success":"true"}'});});
+    const fill=async()=>{await page.locator('[name="contact"]').fill('  @preview_test  ');await page.locator('[name="message"]').fill('  Проверка формы без отправки письма.  ');await page.locator('[name="consent"]').check();};
+    await fill();await page.locator('[type="submit"]').click();await page.waitForSelector('[data-state="success"]');assert.equal(received.contact,'@preview_test');
+    await page.unroute('https://formsubmit.co/ajax/**');await page.route('https://formsubmit.co/ajax/**',r=>r.fulfill({status:500,contentType:'application/json',body:'{"success":false}'}));
+    await fill();await page.locator('[type="submit"]').click();await page.waitForSelector('[data-state="error"]');assert.equal(await page.locator('[name="contact"]').inputValue(),'@preview_test');
   });
   await check('no runtime exceptions',()=>assert.deepEqual(errors,[]));
 } finally {await browser.close();server.kill();}

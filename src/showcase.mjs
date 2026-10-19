@@ -1,0 +1,18 @@
+import {projects} from './projects.mjs';
+import {escapeHtml as e} from './templates.mjs';
+const arrow='<span aria-hidden="true">↗</span>';
+export function projectCard(p,featured=false){
+return `<article class="work-card${featured?' work-featured':''}" style="--work-accent:${p.color}"><a class="work-image" href="${p.caseUrl}" aria-label="Разбор проекта ${e(p.name)}"><img src="${p.image}" alt="Главный экран сайта ${e(p.name)}" width="1262" height="626" loading="lazy" decoding="async">${featured?`<span class="work-image-action">Смотреть проект ${arrow}</span>`:''}</a><div class="work-info"><div><p class="work-category">${e(p.category)} · ${e(p.caseStudy.format)}</p><h${featured?'3':'2'}><a href="${p.caseUrl}">${e(p.name)} ${arrow}</a></h${featured?'3':'2'}><p>${e(p.description)}</p></div>${featured?`<a class="text-link" href="${p.caseUrl}">Решения и экраны ${arrow}</a>`:''}</div></article>`;
+}
+export function selectedProjects(){return `<div class="selected-works wrap">${projects.slice(0,2).map(p=>projectCard(p,true)).join('')}</div><div class="work-invitation wrap"><p>Нужен сайт для вашей задачи?</p><a href="https://t.me/kovalev_gl" target="_blank" rel="noopener noreferrer">Обсудим в Telegram ${arrow}</a></div>`;}
+export function projectDirectory(){return `<section class="work-directory wrap" aria-label="Все проекты">${projects.map(p=>projectCard(p)).join('')}</section>`;}
+export const visualStories={
+forge:[
+{title:'От обзора — к нужному направлению',text:'Пять направлений собраны в одном визуальном меню. Название и фотография дают ориентир, а подробное описание находится дальше на этой же странице. Структура разделяет быстрый просмотр и изучение состава услуги.',image:'forge-services',caption:'Страница услуг: навигация по направлениям.',url:'https://builder-website-pink.vercel.app/services#grid'},
+{title:'Технологии получили отдельное место',text:'BIM, сканирование и другие инструменты показаны рядом, с собственными названиями и изображениями. Их можно сопоставить, не разыскивая упоминания в большом тексте.',image:'forge-technologies',caption:'Раздел технологий на странице услуг.',url:'https://builder-website-pink.vercel.app/services#technologies'},
+{title:'Объекты можно оценить ещё в каталоге',text:'Фотография, категория, расположение и площадь собраны в карточке объекта. Разный масштаб карточек задаёт ритм коллекции и выделяет основные проекты.',image:'forge-projects',caption:'Каталог объектов. Здесь показан интерфейс списка проектов.',url:'https://builder-website-pink.vercel.app/projects#grid'}],
+drivepro:[
+{title:'Готовая задача — прямой выбор услуги',text:'Направления и описание выбранной услуги находятся рядом. Видны состав работ, ориентир по цене и переход к записи: предложение можно изучать без переходов между страницами.',image:'drivepro-services',caption:'Выбор услуги и её описание в одном блоке.',url:'https://autoser.vercel.app/#services'},
+{title:'Когда услуга неизвестна — вопросы по шагам',text:'Опрос начинает с марки автомобиля, затем уточняет год выпуска. Полоса прогресса и переход назад показывают положение пользователя. Ниже — два настоящих состояния интерфейса.',image:'drivepro-quiz-1',secondImage:'drivepro-quiz-2',caption:'Первый шаг: марка автомобиля.',secondCaption:'Второй шаг: год выпуска и возврат назад.',url:'https://autoser.vercel.app/#quiz'},
+{title:'Понятная точка обращения',text:'Для обращения — два поля: имя и телефон. Телефон сервиса и адрес рядом помогают выбрать удобный способ связи, а подпись кнопки объясняет следующий шаг.',image:'drivepro-booking',caption:'Блок записи в живой версии сайта.',url:'https://autoser.vercel.app/#booking'}]
+};

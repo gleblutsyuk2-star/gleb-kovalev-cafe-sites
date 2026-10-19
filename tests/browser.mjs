@@ -128,7 +128,7 @@ try {
     await page.waitForFunction(value=>Number(document.querySelector('.hero-scene').dataset.yaw)<value-Math.PI*2,retained,{timeout:5000});
   });
   await page.goto(base);
-  await check('shared site: projects navigation, footer and contact journey',async()=>{
+  await check('shared site: projects navigation, footer and Telegram contact',async()=>{
     await page.setViewportSize({width:1440,height:900});
     await page.locator('.desktop-nav').getByRole('link',{name:'Проекты',exact:true}).click();
     assert.equal(new URL(page.url()).pathname,'/projects/');
@@ -137,10 +137,11 @@ try {
     await page.locator('.site-footer .privacy-trigger').click();
     assert.equal(await page.locator('#privacy-dialog').isVisible(),true);
     await page.keyboard.press('Escape');
-    await page.locator('.projects-contact').getByRole('link',{name:/Обсудить проект/}).click();
-    await page.locator('#contact-form').waitFor({state:'visible'});
+    const contact=page.locator('.projects-contact').getByRole('link',{name:'Написать в Telegram'});
+    assert.equal(await contact.getAttribute('href'),'https://t.me/kovalev_gl');
+    assert.equal(await contact.getAttribute('target'),'_blank');
+    await page.locator('.site-footer .footer-brand').click();
     assert.equal(new URL(page.url()).pathname,'/');
-    assert.equal(new URL(page.url()).hash,'#contact');
     assert.equal(await page.locator('#contact-form').isVisible(),true);
   });
   await check('shared site: logo is unframed and phone controls remain usable',async()=>{

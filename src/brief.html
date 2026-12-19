@@ -1,0 +1,72 @@
+<section id="brief" hidden class="gkf gkb" aria-labelledby="gkb-title">
+  <a class="gkb-back" href="#home">← На главную</a>
+  <div class="gkb-layout">
+    <div class="gkb-side">
+      <h2 id="gkb-title">Бриф на <br>проект<span>.</span></h2>
+      <p>Расскажите о&nbsp;задаче. Я&nbsp;предложу подходящий формат и&nbsp;оценю стоимость.</p>
+      <ol class="gkb-steps" aria-label="Шаги брифа">
+        <li><button type="button">Услуга</button></li>
+        <li><button type="button">Задача</button></li>
+        <li><button type="button">Детали</button></li>
+        <li><button type="button">Проверка</button></li>
+      </ol>
+    </div>
+    <div class="gkb-box">
+      <form id="gkb-form" novalidate>
+        <div class="gkb-card">
+          <div class="gkb-meter"><span id="gkb-progress">Шаг 1 из 4</span><div aria-hidden="true"></div></div>
+          <div data-gkb-step="0">
+            <h3 id="gkb-q" tabindex="-1">Что вам нужно?</h3>
+            <div class="gkb-types" role="radiogroup" aria-labelledby="gkb-q">
+              <label><input name="gkb-type" type="radio" value="site" checked><span><b>Сайт</b>Лендинг, каталог или веб-приложение</span></label>
+              <label><input name="gkb-type" type="radio" value="bot"><span><b>Бот</b>Заявки, запись или ответы клиентам</span></label>
+              <label><input name="gkb-type" type="radio" value="auto"><span><b>Автоматизация</b>Интеграции и обработка данных с ИИ</span></label>
+            </div>
+          </div>
+          <div data-gkb-step="1" hidden>
+            <h3 id="gkb-topic" tabindex="-1">О проекте</h3>
+            <label><span id="gkb-kind-label">Формат</span><select id="gkb-kind"></select></label>
+            <label><span id="gkb-task-label">Что нужно сделать?</span><textarea id="gkb-task" rows="3" maxlength="3500" required></textarea></label>
+            <label><span id="gkb-extra-label">Дополнительно</span><input id="gkb-extra" maxlength="500" autocomplete="off"></label>
+          </div>
+          <div data-gkb-step="2" hidden>
+            <h3 tabindex="-1">Последние детали</h3>
+            <p class="gkf-note" id="gkb-details-note">Все поля по желанию. Остальное обсудим в переписке.</p>
+            <div class="gkf-pair">
+              <label>Бюджет<input id="gkb-budget" maxlength="80" placeholder="Пока обсуждаем"></label>
+              <label>Срок запуска<input id="gkb-date" maxlength="80" placeholder="К открытию в июне"></label>
+            </div>
+            <label>Ваше имя<input id="gkb-name" maxlength="70" placeholder="Как к вам обращаться?" autocomplete="given-name"></label>
+            <label>Как с вами связаться?<input id="gkb-reply" maxlength="150" placeholder="Ник в Telegram или почта" autocomplete="off"></label>
+          </div>
+          <div data-gkb-step="3" hidden>
+            <h3 tabindex="-1">Проверьте бриф</h3>
+            <textarea id="gkb-result" rows="8" readonly aria-label="Текст брифа"></textarea>
+            <p class="gkf-note">Скопируйте текст или скачайте файл. Отправьте его мне в Telegram.</p>
+            <div class="gkf-actions">
+              <button class="gkf-btn" id="gkb-copy" type="button">Скопировать</button>
+              <a class="gkf-link" href="https://t.me/kovalev_gl" target="_blank" rel="noopener noreferrer">Открыть Telegram ↗</a>
+            </div>
+            <p class="gkf-note" id="gkb-status" role="status"></p>
+          </div>
+          <div class="gkb-nav">
+            <button type="button" class="gkf-link" id="gkb-back" hidden>← Назад</button>
+            <button type="submit" class="gkf-btn" id="gkb-next">Далее →</button>
+            <button type="button" class="gkf-link" id="gkb-download" hidden>Скачать .txt ↓</button>
+          </div>
+        </div>
+        <div class="gkb-save">
+          <span id="gkb-save-text" role="status">Черновик хранится в этом браузере.</span>
+          <button type="button" class="gkf-link" id="gkb-clear" hidden>Очистить</button>
+        </div>
+        <div id="gkb-ask" hidden>
+          <p>Удалить черновик со всеми ответами?</p>
+          <div class="gkf-actions">
+            <button type="button" class="gkf-link" id="gkb-cancel">Отмена</button>
+            <button type="button" class="gkf-link" id="gkb-confirm">Удалить черновик</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

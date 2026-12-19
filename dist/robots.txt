@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://gleb-kovalev-cafe-sites.vercel.app/sitemap.xml

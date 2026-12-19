@@ -1,8 +1,25 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "npm ci",
+  "installCommand": "npm ci --ignore-scripts",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/uslugi/lending/",
+      "destination": "/uslugi/sayty/",
+      "permanent": false
+    },
+    {
+      "source": "/uslugi/sayt-kompanii/",
+      "destination": "/uslugi/sayty/",
+      "permanent": false
+    },
+    {
+      "source": "/uslugi/internet-magazin/",
+      "destination": "/uslugi/sayty/",
+      "permanent": false
+    }
+  ]
 }

@@ -1,0 +1,119 @@
+/* GK · tokens.json · Подключите перед стилями компонентов. */
+:root {
+  --ink: #0b0b0f;
+  --paper: #f8f6ef;
+  --pink: #f43f5e;
+  --chalk: #c0bfc0;
+  --slate: #38383b;
+  --graphite: #39393b;
+  --ash: #c8c6c1;
+  --berry: #a70f3b;
+  --rose: #ff8fa2;
+  --type-unbounded: 'Unbounded', Arial, sans-serif;
+  --type-golos: 'Golos Text', Arial, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --radius-sm: 14px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --radius-xl: 44px;
+  --stroke-1: 1px;
+  --stroke-2: 2px;
+  --time-1: 160ms;
+  --time-2: 240ms;
+  --time-3: 480ms;
+  --time-pointer: 50ms;
+  --curve-out: cubic-bezier(.22, 1, .36, 1);
+}
+:root {
+  --accent: var(--pink);
+  --on-accent: var(--ink);
+  --font-display: var(--type-unbounded);
+  --font-body: var(--type-golos);
+  --weight-display: 650;
+  --weight-body: 400;
+  --weight-ui: 600;
+  --leading-display: 1.12;
+  --leading-body: 1.46;
+  --tracking-display: -.02em;
+  --tracking-body: -.015em;
+  --pad: 6.25vw;
+  --section-space: clamp(72px, 8.2vw, 170px);
+  --gutter: var(--space-6);
+  --duration-fast: var(--time-1);
+  --duration-base: var(--time-2);
+  --duration-reveal: var(--time-3);
+  --ease-out: var(--curve-out);
+  --border-thin: var(--stroke-1);
+  --border-bold: var(--stroke-2);
+}
+:root, [data-gk-theme="dark"] {
+  --bg: var(--ink);
+  --fg: var(--paper);
+  --sub: var(--chalk);
+  --line: var(--graphite);
+  --shadow: var(--paper);
+  --focus: var(--pink);
+  --error: var(--rose);
+}
+[data-gk-theme="light"] {
+  --bg: var(--paper);
+  --fg: var(--ink);
+  --sub: var(--slate);
+  --line: var(--ash);
+  --shadow: var(--ink);
+  --focus: var(--berry);
+  --error: var(--berry);
+}
+:root {
+  --radius-button: var(--radius-md);
+  --radius-card: var(--radius-lg);
+  --radius-panel: var(--radius-xl);
+  --button-bg: var(--accent);
+  --button-text: var(--on-accent);
+  --button-height: 56px;
+  --button-stroke: var(--border-bold) solid var(--ink);
+  --control-size: 44px;
+  --field-radius: var(--radius-sm);
+  --font-section: clamp(38px, 4.85vw, 104px);
+  --font-paragraph: clamp(16px, 1.32vw, 29px);
+}
+:root, [data-gk-theme] {
+  --shadow-button: 4px 4px 0 var(--shadow);
+  --shadow-hover: 6px 6px 0 var(--shadow);
+  --shadow-pressed: 1px 1px 0 var(--shadow);
+  --shadow-card: 5px 5px 0 var(--shadow);
+  --shadow-panel: 0 5px 0 var(--shadow);
+  --card-stroke: var(--border-bold) solid var(--fg);
+  --panel-stroke: var(--border-thin) solid var(--fg);
+  --focus-outline: 3px solid var(--focus);
+}
+@media (max-width: 1100px) {
+:root {
+  --pad: 5vw;
+  --gutter: var(--space-5);
+}
+}
+@media (max-width: 740px) {
+:root {
+  --pad: 5.6vw;
+  --gutter: var(--space-4);
+  --button-height: 50px;
+  --radius-button: var(--radius-sm);
+  --font-section: clamp(29px, 8.3vw, 76px);
+}
+}
+@media (prefers-reduced-motion: reduce) {
+:root {
+  --duration-fast: 0ms;
+  --duration-base: 0ms;
+  --duration-reveal: 0ms;
+}
+}

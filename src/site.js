@@ -6,6 +6,12 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)'), fine=matchMedia('(
 let quiet=reduced.matches,fx,visible=false,menuOpen=false,previous=0,active,scrollY0=0,skipUntil=0,visObserver;
 let wake=0,tx=0,ty=0,cx=0,cy=0;
 for(const el of many('[data-img]'))el.src=GK_IMAGES[el.dataset.img];
+// Все строки сетки одной высоты, включая переключение на мобильное превью.
+const stack=q('.stack');
+new ResizeObserver(([entry])=>{
+ const height=entry.target.offsetHeight;
+ if(height)stack.style.setProperty('--card-height',height+'px');
+}).observe(q('.stackcard',stack));
 function still(){art.style.backgroundImage='url("'+GK_STILLS[innerWidth<741?1:0]+'")'}
 function refreshMotion(){
  document.body.classList.toggle('paused',quiet);

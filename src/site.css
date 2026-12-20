@@ -15,7 +15,15 @@ body{font-family:var(--font-body);color:var(--ink);background:var(--paper)}
 .cta{border:var(--button-stroke);border-radius:var(--radius-button);box-shadow:var(--shadow-button);font-size:clamp(16px,1.29vw,25px);gap:1.1em;background:var(--button-bg)}
 .area{padding-block:var(--section-space)}
 #featured{background:var(--paper);--shadow:var(--ink)}
-.stackcard{top:calc(8svh + var(--i)*18px);box-shadow:var(--shadow-card)}
+.stackcard{box-shadow:var(--shadow-card)}
+/* Высокая карточка сначала прокручивается до нижних кнопок. */
+@media(prefers-reduced-motion:no-preference){
+ body:not(.paused) .stack:not(:has(:focus-visible)) .stackcard{
+  position:sticky;
+  top:calc(min(8svh, 100svh - var(--card-height, 0px) - 64px) + var(--i) * 18px);
+ }
+}
+.stackcard :is(a,button){scroll-margin-block:100px 24px}
 .services{align-items:stretch}
 .services .sc{border-radius:var(--radius-card);display:flex;flex-flow:column;justify-content:space-between;padding:clamp(23px,2.7vw,72px);box-shadow:var(--shadow-card)}
 .services .web{justify-content:center}
@@ -28,9 +36,8 @@ body{font-family:var(--font-body);color:var(--ink);background:var(--paper)}
 #process,#faq,.prep{display:grid;grid-template-columns:37% 1fr;gap:6vw}
 .split-head .out{margin-top:2.2vw}
 .steps{padding:0;margin:0;list-style:none}
-.steps li{display:grid;grid-template-columns:12% 1fr;gap:10px;padding-block:clamp(24px,2.3vw,56px);border-top:1px solid #676769}
+.steps li{padding-block:clamp(24px,2.3vw,56px);border-top:1px solid #676769}
 .steps li:last-child{padding-bottom:0}
-.steps li>span{font:600 clamp(17px,1.36vw,30px) var(--font-display);color:var(--pink);padding-top:.23em}
 .steps p,.folds p,.facts p,.offer p,.prep p,.paper-copy p{font-size:var(--font-paragraph);line-height:1.5;margin:1em 0 0;text-wrap:pretty;letter-spacing:-.016em}
 .steps p,.offer p{color:var(--chalk)}
 .steps h3,.facts h3,.prep h3,.paper-copy h3{font-size:clamp(22px,1.93vw,40px)}
@@ -109,7 +116,6 @@ body:has(dialog[open]){overflow:hidden}
  @keyframes appear{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
 }
 .paused *{transition:none!important;animation:none!important}
-.paused .stackcard{position:relative;top:0}
 @media (max-width:1050px){
  .mast .site-nav{gap:2.2vw}
  .service-links{gap:4px 16px}
@@ -136,7 +142,6 @@ body:has(dialog[open]){overflow:hidden}
  #process h2 br{display:none}
  #faq h2 br{display:inline}
  .split-head .out{margin-top:16px}
- .steps li{grid-template-columns:35px auto;gap:4px}
  .steps h3{font-size:20px}
  .casegrid h2{font-size:min(7.35vw,64px)}
  .workpage h2{font-size:min(6.76vw,60px)}

@@ -19,7 +19,7 @@ def layers(slug,name):
 def feature(i):
  slug,name,sector,kind,s,link=sites[i]
  return f'''<article class="stackcard" style="--i:{i}"><div class="story">
- <div class="tag"><span class="no">0{i+1} / 03</span> Концепт</div>
+ <div class="tag">Концепт</div>
  <div><h3>{name}</h3><div class="sector">{sector} · {kind.lower()}</div><p>{s}</p></div>
  <div class="options"><a class="more" href="#project-{slug}">О проекте <span aria-hidden="true">→</span></a>
  <a class="out" {ext} href="{live(link)}">Открыть сайт {arrow}</a></div></div>{screens(slug,name)}</article>'''
@@ -89,7 +89,7 @@ def build():
  tpl=read('index.tpl')
  logo=tpl.split('<a class="brand"',1)[1].split('</a>',1)[0].split('>',1)[1]
  portrait=tpl.split('<template id="cc">')[1].split('</template>')[0].replace('@portrait@',uri('about/gleb-portrait-v6.webp'))
- stephtml=''.join(f'<li data-enter><span>0{i+1}</span><div><h3>{label}</h3><p>{body}</p></div></li>' for i,(label,body) in enumerate(steps))
+ stephtml=''.join(f'<li data-enter><h3>{label}</h3><p>{body}</p></li>' for label,body in steps)
  faqhtml=''.join(f'<details><summary>{label}</summary><p>{body}</p></details>' for label,body in faq)
  tokens=(D/'brand'/'tokens.css').read_text('utf-8')
  styles=fonts+tokens+read('style.css').replace('--ink:#0c0c0e;','')+read('review.css')+read('site.css')+read('brief.css')+read('launch.css')

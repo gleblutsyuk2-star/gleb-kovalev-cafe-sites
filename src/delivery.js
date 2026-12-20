@@ -34,9 +34,8 @@ window.GKDelivery = (() => {
       q('.gkc-intro p').textContent = 'Опишите задачу и оставьте контакт. Я уточню детали, предложу формат и назову стоимость.';
       q('#gkc-go').textContent = 'Отправить заявку';
     }
-    const note = q(brief ? '[data-gkb-step="3"] .gkf-note' : audit ? '.fineprint' : '.gkf-note',form);
-    const notice = 'При отправке я получу данные формы в Telegram.';
-    if (!brief) note.textContent = notice;
+    const note = brief ? q('[data-gkb-step="3"] .gkf-note',form) : null;
+    if (!brief) q(audit ? '.fineprint' : '.gkf-note',form).remove();
     reply.required = true;
     reply.placeholder = '@ник, телефон или почта';
     reply.addEventListener('input', () => reply.setCustomValidity(''));
@@ -53,7 +52,7 @@ window.GKDelivery = (() => {
       version++;
       busy = false;
       if (brief) {
-        note.textContent = notice;
+        note.textContent = '';
         button.textContent = 'Отправить бриф';
         button.disabled = false;
         q('#gkb-result').removeAttribute('aria-busy');

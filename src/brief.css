@@ -36,11 +36,9 @@
 .gkc #gkc-edit{margin-top:14px;font-size:.9em}
 .gkb{min-height:100svh;padding:clamp(26px,3.6vw,86px) var(--pad) clamp(56px,6vw,125px)}
 .gkb-layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(36px,5vw,90px);margin-top:clamp(28px,3.3vw,64px)}
-.gkb-steps{counter-reset:gkb-step;list-style:none;padding:0;margin:2.5em 0 0;display:grid;gap:5px}
+.gkb-steps{list-style:none;padding:0;margin:2.5em 0 0;display:grid;gap:5px}
 .gkb-steps button{display:flex;align-items:center;gap:1em;font-weight:500;min-height:46px;color:#686763;padding:3px 4px 3px 0}
-.gkb-steps button:before{counter-increment:gkb-step;content:counter(gkb-step);display:grid;place-items:center;width:34px;height:34px;font-size:.9em;border-radius:50%;border:1px solid var(--ink)}
-.gkb-steps button[aria-current=step]{font-weight:600;color:var(--ink)}
-.gkb-steps button[aria-current=step]:before{background:var(--pink);border:2px solid var(--ink)}
+.gkb-steps button[aria-current=step]{font-weight:600;color:var(--ink);text-decoration:underline 3px var(--pink);text-underline-offset:.36em}
 .gkb-steps button:disabled{cursor:default}
 .gkb-meter,.gkb-save{display:flex;align-items:center;gap:1em;justify-content:space-between;font-size:max(14px,.9em);color:var(--kf-note)}
 .gkb-meter{margin-bottom:1.2em}

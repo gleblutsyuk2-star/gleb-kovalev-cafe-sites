@@ -46,11 +46,11 @@
 <div class="play-heading"><h2 id="playtitle" data-enter>Как это работает<span>.</span></h2>
 <div class="toggles" role="group" aria-label="Выбрать демо"><button data-mode="auto" aria-pressed="true">Автоматизация</button><button data-mode="bot" aria-pressed="false">Бот для записи</button></div></div>
 <div id="playbox" data-gk-theme="light">
-<div class="demo-info"><span class="demo-label">Демо</span><h3 id="play-heading">От заявки до&nbsp;уведомления</h3>
-<p id="play-intro">Заполните тестовую форму и посмотрите, как обращение попадает в CRM и Telegram.</p>
-<p class="safe-copy">Используйте вымышленные данные. Всё происходит в браузере.</p>
-<a class="more" data-start="auto" data-idea="Автоматизация с ИИ" href="#brief">Хочу так же <span>→</span></a></div>
-<div class="play-view"><div id="flow"></div><div id="bot-example" hidden></div></div>
+<div class="demo-info"><span class="demo-label">Демо</span><h3 id="play-heading">Закупки для кофейни</h3>
+<p id="play-intro">В конце смены система сверяет остатки с нормой и готовит список закупок. Попробуйте изменить остатки и согласовать заявку.</p>
+<p class="safe-copy">Демо работает в браузере. Данные вымышлены.</p>
+<a class="more" data-start="auto" data-idea="Автоматизация закупок" href="#brief">Хочу так же <span>→</span></a></div>
+<div class="play-view"><div id="flow"></div><div id="bot-example" aria-live="polite" hidden></div></div>
 </div></section>
 <section id="about" class="hero c" data-gk-theme="light">
 <div class="layout">@PORTRAIT@
@@ -90,7 +90,7 @@
 <a class="back" href="#home">← На главную</a><h2>Данные и&nbsp;формы<span>.</span></h2>
 <div class="paper-copy"><h3>Как передать заявку</h3><p id="delivery-info">Формы подготавливают текст сообщения в вашем браузере. Чтобы я его получил, откройте Telegram, вставьте текст и отправьте его сами. Переход в Telegram сам по себе ничего не отправляет.</p>
 <h3>Черновик брифа</h3><p>Если браузер разрешает локальное хранение, он запоминает ваши ответы на этом устройстве. На общем компьютере после работы очистите черновик на странице брифа. Скачанный файл останется у вас.</p>
-<h3>Демонстрации</h3><p>Бот и обработка заявок показывают готовые примеры. Данные не отправляются в CRM или внешнюю модель ИИ. Ссылки на проекты и Telegram открывают сторонние сайты.</p></div></section>
+<h3>Демонстрации</h3><p>Запись к стоматологу и закупки для кофейни работают на примерах в вашем браузере. Данные из демо остаются на устройстве. Ссылки на проекты и Telegram открывают сторонние сайты.</p></div></section>
 </main>
 <footer data-gk-theme="dark">
 <div class="foot-map"><div><a href="#websites">Сайты под ключ</a><a href="#bots">Боты</a><a href="#automation">Автоматизации</a></div><div><a href="#playground">Демонстрации</a><a href="#about">Обо мне</a><a href="#guarantee">Гарантии</a></div><div><a class="reach" href="https://t.me/kovalev_gl" target="_blank" rel="noopener">@kovalev_gl @ARROW@</a><button type="button" data-audit>Бесплатный разбор сайта</button></div></div>

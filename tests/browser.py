@@ -3,6 +3,7 @@ from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from http.client import HTTPConnection
 from threading import Thread
 from playwright.sync_api import sync_playwright
+from features import check_features, check_stack
 import subprocess,json
 D=Path(__file__).parent
 web=D.parent/'dist'
@@ -32,6 +33,12 @@ base=f'http://127.0.0.1:{server.server_port}'
 try:
  with sync_playwright() as pw:
   b=pw.chromium.launch()
+  p=b.new_page(reduced_motion='no-preference')
+  p.route('**/*',lambda r:r.continue_() if r.request.method=='GET' and r.request.url.startswith(base+'/') else r.abort())
+  p.goto(base+'/#featured')
+  for w,h in [(1536,736),(1440,900),(1024,768),(768,1024),(390,844),(320,667)]:
+   check_stack(p,w,h)
+  p.close()
   for w,h in [(390,844),(1280,800),(320,667)]:
    p=b.new_page(viewport=dict(width=w,height=h),reduced_motion='reduce')
    p.set_default_timeout(5000)
@@ -44,6 +51,10 @@ try:
     p.screenshot(path=str(screens/('tg-'+k+str(w)+'.png')))
    def expect(s):p.get_by_text(s,exact=False).first.wait_for()
    try:
+    before=len(seen)
+    check_features(p,base)
+    assert len(seen)==before
+    assert p.locator('.stackcard').first.evaluate("c=>getComputedStyle(c).position!=='sticky'")
     # Draft from before the format/preset fix. The generated sentence is stale.
     p.goto(base+'/brief/')
     line='Меня интересует «Лендинг».'
@@ -99,7 +110,7 @@ try:
     p.goto(base+'/uslugi/avtomatizatsiya/')
     click('#automation [data-demo=auto]');click('.demo-info [data-start]')
     click('#gkb-next')
-    assert p.input_value('#gkb-kind')=='Разбирать заявки с ИИ'
+    assert p.input_value('#gkb-kind')=='Автоматизация закупок'
     click('#gkb-clear');click('#gkb-confirm')
     p.goto(base+'/#contact')
     p.fill('#gkc-task','Моё описание')

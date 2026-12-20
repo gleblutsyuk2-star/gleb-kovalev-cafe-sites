@@ -1,4 +1,4 @@
-window.GK_WEB={"origin": "https://gleb-kovalev-cafe-sites.vercel.app", "urls": {"home": "/", "projects": "/projects/", "brief": "/brief/", "privacy": "/privacy/", "project-forge": "/projects/forge/", "project-peregovorka": "/projects/peregovorka/", "project-drivepro": "/projects/drivepro/", "project-chetverg": "/projects/chetverg/", "project-vkusnoe": "/projects/vkusnoe/", "websites": "/uslugi/sayty/", "bots": "/uslugi/boty/", "automation": "/uslugi/avtomatizatsiya/"}, "byPath": {"/": "home", "/projects/": "projects", "/brief/": "brief", "/privacy/": "privacy", "/projects/forge/": "project-forge", "/projects/peregovorka/": "project-peregovorka", "/projects/drivepro/": "project-drivepro", "/projects/chetverg/": "project-chetverg", "/projects/vkusnoe/": "project-vkusnoe", "/uslugi/sayty/": "websites", "/uslugi/boty/": "bots", "/uslugi/avtomatizatsiya/": "automation"}, "titles": {"home": "Глеб Ковалёв — сайты, боты и автоматизации", "projects": "Проекты — Глеб Ковалёв", "brief": "Бриф на проект — Глеб Ковалёв", "privacy": "Данные и формы — Глеб Ковалёв", "project-forge": "FORGE — многостраничный сайт · Глеб Ковалёв", "project-peregovorka": "Переговорка — сайт с меню · Глеб Ковалёв", "project-drivepro": "DrivePro — лендинг с расчётом цены · Глеб Ковалёв", "project-chetverg": "Четверг — лендинг · Глеб Ковалёв", "project-vkusnoe": "Вкусное место — сайт с бронированием · Глеб Ковалёв", "websites": "Сайты от 15 000 ₽ — Глеб Ковалёв", "bots": "Боты от 5 000 ₽ — Глеб Ковалёв", "automation": "Автоматизации от 5 000 ₽ — Глеб Ковалёв"}, "descriptions": {"home": "Сайты под ключ, боты для работы с клиентами и автоматизации с ИИ. Смотрите проекты, попробуйте демо и обсудите задачу напрямую с разработчиком.", "projects": "Пять концептов сайтов для бизнеса. Сравните интерфейсы на компьютере и телефоне, изучите выбор структуры и дизайна.", "brief": "Подготовьте описание сайта, бота или автоматизации за четыре шага. Сохраните ответы в файл или отправьте текст в Telegram.", "privacy": "Как устроены подготовка заявки, локальное сохранение черновика и интерактивные демонстрации.", "project-forge": "Строительная компания. Концепт для портфолио. С первого экрана можно перейти к услугам или сразу посмотреть построенные объекты. Для каждого направления сделал отдельную страницу.", "project-peregovorka": "Кофейня. Концепт для портфолио. Вынес меню и маршрут на первый экран. Атмосферу кофейни передал через фотографии интерьера и контрастную типографику.", "project-drivepro": "Автосервис. Концепт для портфолио. Разделил два сценария. Можно сразу записаться на диагностику или сначала узнать примерную стоимость ремонта.", "project-chetverg": "Кафе-пекарня. Концепт для портфолио. Оставил на первом экране два главных действия для гостя — посмотреть меню и найти пекарню.", "project-vkusnoe": "Городское кафе. Концепт для портфолио. Показал блюда крупным планом, а бронирование вынес в шапку, чтобы до него было легко добраться с телефона.", "websites": "От первого макета до запуска на вашем домене. Продумываю структуру, пишу тексты, делаю дизайн и вёрстку.", "bots": "Помогу принимать заявки, записывать клиентов и отвечать на вопросы в мессенджерах.", "automation": "Свяжу ваши сервисы, чтобы заявки попадали в нужное место без ручного переноса."}};
+window.GK_WEB={"origin": "https://gleb-kovalev-cafe-sites.vercel.app", "urls": {"home": "/", "projects": "/projects/", "brief": "/brief/", "privacy": "/privacy/", "project-forge": "/projects/forge/", "project-peregovorka": "/projects/peregovorka/", "project-drivepro": "/projects/drivepro/", "project-chetverg": "/projects/chetverg/", "project-vkusnoe": "/projects/vkusnoe/", "websites": "/uslugi/sayty/", "bots": "/uslugi/boty/", "automation": "/uslugi/avtomatizatsiya/"}, "byPath": {"/": "home", "/projects/": "projects", "/brief/": "brief", "/privacy/": "privacy", "/projects/forge/": "project-forge", "/projects/peregovorka/": "project-peregovorka", "/projects/drivepro/": "project-drivepro", "/projects/chetverg/": "project-chetverg", "/projects/vkusnoe/": "project-vkusnoe", "/uslugi/sayty/": "websites", "/uslugi/boty/": "bots", "/uslugi/avtomatizatsiya/": "automation"}, "titles": {"home": "Глеб Ковалёв — сайты, боты и автоматизации", "projects": "Проекты — Глеб Ковалёв", "brief": "Бриф на проект — Глеб Ковалёв", "privacy": "Данные и формы — Глеб Ковалёв", "project-forge": "FORGE — многостраничный сайт · Глеб Ковалёв", "project-peregovorka": "Переговорка — сайт с меню · Глеб Ковалёв", "project-drivepro": "DrivePro — лендинг с расчётом цены · Глеб Ковалёв", "project-chetverg": "Четверг — лендинг · Глеб Ковалёв", "project-vkusnoe": "Вкусное место — сайт с бронированием · Глеб Ковалёв", "websites": "Сайты от 15 000 ₽ — Глеб Ковалёв", "bots": "Боты от 5 000 ₽ — Глеб Ковалёв", "automation": "Автоматизации от 5 000 ₽ — Глеб Ковалёв"}, "descriptions": {"home": "Сайты под ключ, боты для работы с клиентами и автоматизации с ИИ. Смотрите проекты, попробуйте демо и обсудите задачу напрямую с разработчиком.", "projects": "Пять концептов сайтов для бизнеса. Сравните интерфейсы на компьютере и телефоне, изучите выбор структуры и дизайна.", "brief": "Подготовьте описание сайта, бота или автоматизации за четыре шага. Сохраните ответы в файл или отправьте текст в Telegram.", "privacy": "Как устроены подготовка заявки, локальное сохранение черновика и интерактивные демонстрации.", "project-forge": "Строительная компания. Концепт для портфолио. С первого экрана можно перейти к услугам или сразу посмотреть построенные объекты. Для каждого направления сделал отдельную страницу.", "project-peregovorka": "Кофейня. Концепт для портфолио. Вынес меню и маршрут на первый экран. Атмосферу кофейни передал через фотографии интерьера и контрастную типографику.", "project-drivepro": "Автосервис. Концепт для портфолио. Разделил два сценария. Можно сразу записаться на диагностику или сначала узнать примерную стоимость ремонта.", "project-chetverg": "Кафе-пекарня. Концепт для портфолио. Оставил на первом экране два главных действия для гостя — посмотреть меню и найти пекарню.", "project-vkusnoe": "Городское кафе. Концепт для портфолио. Показал блюда крупным планом, а бронирование вынес в шапку, чтобы до него было легко добраться с телефона.", "websites": "От первого макета до запуска на вашем домене. Продумываю структуру, пишу тексты, делаю дизайн и вёрстку.", "bots": "Помогу принимать заявки, записывать клиентов и отвечать на вопросы в мессенджерах.", "automation": "Свяжу ваши сервисы, чтобы команда тратила меньше времени на перенос данных, отчёты и согласования."}};
 const gkInactive=document.getElementById('other-pages');gkInactive.replaceWith(gkInactive.content);
 const GK_IMAGES={"forge-services": "/assets/forge-services.webp", "forge-projects": "/assets/forge-projects.webp", "forge-screen": "/assets/forge-screen.webp", "forge-mobile": "/assets/forge-mobile.webp", "peregovorka-s3": "/assets/peregovorka-s3.webp", "peregovorka-s5": "/assets/peregovorka-s5.webp", "peregovorka-screen": "/assets/peregovorka-screen.webp", "peregovorka-mobile": "/assets/peregovorka-mobile.webp", "drivepro-quiz-1": "/assets/drivepro-quiz-1.webp", "drivepro-booking": "/assets/drivepro-booking.webp", "drivepro-screen": "/assets/drivepro-screen.webp", "drivepro-mobile": "/assets/drivepro-mobile.webp", "chetverg-s2": "/assets/chetverg-s2.webp", "chetverg-s3": "/assets/chetverg-s3.webp", "chetverg-screen": "/assets/chetverg-screen.webp", "chetverg-mobile": "/assets/chetverg-mobile.webp", "vkusnoe-s1": "/assets/vkusnoe-s1.webp", "vkusnoe-s5": "/assets/vkusnoe-s5.webp", "vkusnoe-screen": "/assets/vkusnoe-screen.webp", "vkusnoe-mobile": "/assets/vkusnoe-mobile.webp"};
 const GK_STILLS=["/assets/arrow-0.webp", "/assets/arrow-1.webp"];
@@ -39,9 +39,8 @@ window.GKDelivery = (() => {
       q('.gkc-intro p').textContent = 'Опишите задачу и оставьте контакт. Я уточню детали, предложу формат и назову стоимость.';
       q('#gkc-go').textContent = 'Отправить заявку';
     }
-    const note = q(brief ? '[data-gkb-step="3"] .gkf-note' : audit ? '.fineprint' : '.gkf-note',form);
-    const notice = 'При отправке я получу данные формы в Telegram.';
-    if (!brief) note.textContent = notice;
+    const note = brief ? q('[data-gkb-step="3"] .gkf-note',form) : null;
+    if (!brief) q(audit ? '.fineprint' : '.gkf-note',form).remove();
     reply.required = true;
     reply.placeholder = '@ник, телефон или почта';
     reply.addEventListener('input', () => reply.setCustomValidity(''));
@@ -58,7 +57,7 @@ window.GKDelivery = (() => {
       version++;
       busy = false;
       if (brief) {
-        note.textContent = notice;
+        note.textContent = '';
         button.textContent = 'Отправить бриф';
         button.disabled = false;
         q('#gkb-result').removeAttribute('aria-busy');
@@ -195,14 +194,14 @@ window.GKDelivery = (() => {
       title: 'Бот', topic: 'Как поможет бот?', format: 'Тип бота',
       options: ['Бот для заявок', 'Запись и бронирование', 'Бот с ИИ', 'Telegram Mini App', 'Другой сценарий'],
       question: 'Как будет выглядеть диалог?',
-      example: 'Гость выбирает услугу, оставляет телефон, я получаю заявку.',
+      example: 'Пациент выбирает услугу и время, а я получаю уведомление в Telegram.',
       extra: 'Куда подключить бота?', hint: 'Telegram, CRM, календарь'
     },
     auto: {
       title: 'Автоматизация', topic: 'Что упростим?', format: 'Процесс',
-      options: ['Связать сервисы', 'Разбирать заявки с ИИ', 'Переносить данные в CRM', 'Обрабатывать документы', 'Создать ИИ-помощника', 'Другой процесс'],
+      options: ['Связать сервисы', 'Разбирать заявки с ИИ', 'Переносить данные в CRM', 'Автоматизация закупок', 'Обрабатывать документы', 'Создать ИИ-помощника', 'Другой процесс'],
       question: 'Что сейчас приходится делать вручную?',
-      example: 'Собираю заявки с сайта, переношу их в таблицу и пишу менеджеру.',
+      example: 'Каждый вечер сверяю остатки в таблице и отправляю список закупщику.',
       extra: 'Какие сервисы используете?', hint: 'Форма на сайте, таблица, CRM'
     }
   };
@@ -416,6 +415,12 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)'), fine=matchMedia('(
 let quiet=reduced.matches,fx,visible=false,menuOpen=false,previous=0,active,scrollY0=0,skipUntil=0,visObserver;
 let wake=0,tx=0,ty=0,cx=0,cy=0;
 for(const el of many('[data-img]'))el.src=GK_IMAGES[el.dataset.img];
+// Все строки сетки одной высоты, включая переключение на мобильное превью.
+const stack=q('.stack');
+new ResizeObserver(([entry])=>{
+ const height=entry.target.offsetHeight;
+ if(height)stack.style.setProperty('--card-height',height+'px');
+}).observe(q('.stackcard',stack));
 function still(){art.style.backgroundImage='url("'+GK_STILLS[innerWidth<741?1:0]+'")'}
 function refreshMotion(){
  document.body.classList.toggle('paused',quiet);
@@ -572,8 +577,11 @@ function focusHeading(){
  title.tabIndex=-1;title.focus({preventScroll:true});helper.scrollTop=0
 }
 function populate(head,hint){
- body.innerHTML='<small></small><h3 id="helper-heading"></h3>';
- q('small',body).textContent=hint;q('h3',body).textContent=head;show(helper);focusHeading();
+ const title=el('h3',head);
+ title.id='helper-heading';
+ body.replaceChildren(title);
+ if(hint)body.prepend(el('small',hint));
+ show(helper);focusHeading();
 }
 function el(type,word,cls=''){
  const e=document.createElement(type);e.textContent=word;e.className=cls;
@@ -626,7 +634,7 @@ function quiz(i,k){
  back('Изменить ответы',()=>quiz(i));
 }
 function audit(){
- populate('Бесплатный разбор сайта','Три рекомендации');
+ populate('Бесплатный разбор сайта');
  body.insertAdjacentHTML('beforeend','<p>Посмотрю первый экран, навигацию и путь до заявки. Подскажу, какие три изменения стоит сделать в первую очередь.</p><form id="audit-form"><label>Адрес сайта<input id="audit-url" placeholder="example.ru" inputmode="url" required maxlength="380" autocomplete="off"></label><label>Что важно проверить? <span>По желанию</span><textarea rows="2" placeholder="Например, гости не находят меню" maxlength="400"></textarea></label><p class="fineprint">Подготовлю текст для отправки в Telegram.</p><button class="cta" type="submit">Подготовить сообщение →</button></form>');
  const box=q('#audit-form'),url=q('input',box),note=q('textarea',box);
  const auditDelivery=window.GKDelivery?.setup(box,null,'audit');
@@ -660,92 +668,114 @@ document.addEventListener('click',e=>{
  const tab=target.closest('[data-mode],[data-demo]');
  if(tab)setMode(tab.dataset.mode||tab.dataset.demo);
 });
-const flow=q('#flow'),chat=q('#bot-example'),section=q('#playground');
-const inputExamples=['Хочу записаться на пробное занятие в субботу.','Нужен расчёт стоимости сайта с каталогом и доставкой.','Не получается войти в личный кабинет.'];
-let order=0,mode='auto',job;
-const cancel=()=>{clearTimeout(job);job=undefined};
+const flow=q('#flow'),chat=q('#bot-example');
+const intro=q('#play-intro'),heading=q('#play-heading'),brief=q('.demo-info [data-start]');
+const demos={
+ auto:[heading.textContent,intro.textContent,brief.dataset.idea],
+ bot:['Запись к стоматологу','Выберите услугу и время приёма. Посмотрите, что увидит пациент и как о записи узнает владелец клиники.','Запись и бронирование']
+};
 function setMode(key){
- mode=key;
  all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===key)));
  chat.hidden=key!=='bot';flow.hidden=!chat.hidden;
- q('.demo-info [data-start]').dataset.start=key;
- q('.demo-info [data-start]').dataset.idea=key==='bot'?'Запись и бронирование':'Автоматизация с ИИ';
- q('#play-heading').textContent=key==='bot'?'Запись через Telegram':'От заявки до уведомления';
- q('#play-intro').textContent=key==='bot'?'Выберите тему и время. Бот уточнит детали и покажет, что увидит клиент.':'Заполните тестовую форму и посмотрите, как обращение попадает в CRM и Telegram.';
- if(key==='bot'){cancel();botRun()}else formStep()
+ brief.dataset.start=key;
+ [heading.textContent,intro.textContent,brief.dataset.idea]=demos[key];
+ if(key==='bot')botRun();else stockForm();
 }
 function botRun(){
  chat.replaceChildren();chat.className='sim';
  const say=(s,c)=>chat.append(el('p',s,c));
  const prompt=(list,f)=>{
   const choices=el('div','','choice-box');
-  list.forEach(text=>{const button=el('button',text,'pick');button.onclick=()=>{
-   choices.remove();say(text,'mine');f(text);q('button',chat)?.focus({preventScroll:true})
-  };choices.append(button)});chat.append(choices)
+  list.forEach(text=>{
+   const button=el('button',text,'pick');
+   button.onclick=()=>{
+    choices.remove();say(text,'mine');f(text);
+    q('button',chat).focus();
+   };
+   choices.append(button)
+  });
+  chat.append(choices)
  };
- say('На какую консультацию вас записать?');
- prompt(['Сайт','Чат-бот','Автоматизация'],service=>{
-  say('Завтра свободны три окна. Время московское.');
+ say('Здравствуйте! На какой приём вас записать?');
+ prompt(['Осмотр','Чистка зубов','Консультация ортодонта'],service=>{
+  say('На завтра есть три свободных окна. Какое время вам удобно?');
   prompt(['11:00','14:30','17:00'],time=>{
-   say(service+' · Завтра в '+time+'. Всё верно?');
+   say(service+' · Завтра в '+time+'. Подтверждаете запись?');
    prompt(['Подтвердить','Выбрать заново'],choice=>{
     if(choice!=='Подтвердить')return botRun();
-    say('Готово! Клиент увидел бы подтверждение на '+time+'. В этом демо реальной записи нет.','result');
-    const again=el('button','Начать заново','soft-button');again.onclick=botRun;chat.append(again)
+    say('Ждём вас завтра в '+time+'. До встречи!');
+    const result=el('div','','booking-result');
+    result.append(el('b','Запись в CRM'),el('p',service+' · Завтра в '+time),el('p','Пациент записан на приём. Владелец клиники получил уведомление в Telegram.'));
+    const again=el('button','Начать заново','soft-button');
+    again.onclick=()=>{botRun();q('button',chat).focus()};
+    chat.append(result,again)
    })
   })
  })
 }
-function formStep(index=0){
- cancel();
- flow.innerHTML='<div class="flow-label"><b>Форма на сайте</b><span>01 / 04</span></div><form><label>Имя<input required maxlength="40" value="Саша" autocomplete="off"></label><label>Заявка<textarea required rows="3" maxlength="260"></textarea></label><div class="flow-actions"><button type="submit" class="cta">Запустить демо →</button><button type="button" class="soft-button">Другой пример</button></div></form>';
- const name=q('input',flow),text=q('textarea',flow);text.value=inputExamples[index];
- q('.soft-button',flow).onclick=()=>{index=(index+1)%inputExamples.length;text.value=inputExamples[index];text.setCustomValidity('')};
- [name,text].forEach(field=>field.oninput=()=>field.setCustomValidity(''));
- q('form',flow).onsubmit=e=>{
+const stock=[
+ {item:'Зерно',unit:'кг',target:10,left:4},
+ {item:'Молоко',unit:'л',target:30,left:12},
+ {item:'Стаканы',unit:'шт.',target:200,left:240}
+];
+function stockForm(values=stock.map(item=>item.left)){
+ const form=el('form','','pipeline');
+ const table=el('table','','stock');
+ table.innerHTML='<caption class="flow-label">Остатки в конце смены</caption><thead><tr><th>Товар</th><th>Остаток</th><th>Норма</th></tr></thead>';
+ const rows=table.createTBody();
+ const inputs=stock.map(({item,unit,target},i)=>{
+  const row=rows.insertRow();
+  const label=el('label',item+', '+unit);
+  const field=el('input','');
+  Object.assign(field,{id:'stock-'+i,type:'number',inputMode:'numeric',min:0,max:9999,required:true,value:values[i]});
+  label.htmlFor=field.id;
+  row.insertCell().append(label);
+  row.insertCell().append(field);
+  row.insertCell().textContent=target;
+  return field
+ });
+ const actions=el('div','','flow-actions');
+ const run=el('button','Сверить остатки →','cta');
+ run.type='submit';actions.append(run);
+ form.append(table,actions);
+ form.onsubmit=e=>{
   e.preventDefault();
-  for(const field of [name,text])if(!field.value.trim()){field.setCustomValidity('Заполните поле для демо');field.reportValidity();return}
-  const msg=text.value.trim(),person=name.value.trim();
-  const [topic,owner]=/войти|ошиб|не работа|проблем|помог|доступ/i.test(msg)?['Поддержка','Специалист поддержки']:/запис|брон|встреч|приём|занят/i.test(msg)?['Запись','Администратор']:/цен|стоим|заказ|рас[чс]|куп|сайт|разработ/i.test(msg)?['Расчёт стоимости','Менеджер по продажам']:['Уточнить задачу','Менеджер'];
-  const n=String(++order).padStart(3,'0');
-  const data={msg,person,topic,owner,n};
-  stage(1,data)
- }
+  const left=inputs.map(field=>field.valueAsNumber);
+  const order=stock.map((product,i)=>({...product,qty:product.target-left[i]})).filter(product=>product.qty>0);
+  purchase(left,order,false)
+ };
+ flow.replaceChildren(form)
 }
-function stage(step,d){
- cancel();
- const titles=['Форма','Разбор с ИИ','Карточка в CRM','Уведомление в Telegram'];
- flow.replaceChildren();
- const label=el('div','','flow-label');label.append(el('b',titles[step]),el('span','0'+(step+1)+' / 04'));
- const meter=el('div','','meter');for(let i=0;i<4;i++)meter.append(el('span','',i<=step?'done':''));
- const status=el('div','','pipeline step-'+step);status.setAttribute('role','status');
- const buttons=el('div','','flow-actions');
- const row=(k,v)=>{const line=el('div','','crm-row');line.append(el('span',k),el('b',v));status.append(line)};
- if(step===1){
-  status.append(el('p','«'+d.msg+'»','sample'));row('Тема',d.topic);row('Кому передать',d.owner);
-  status.append(el('p','В демо тема определяется по ключевым словам.','fineprint'))
- }else if(step===2){
-  row('Сделка','№ '+d.n+' · '+d.person);row('Статус','Новая заявка');row('Направление',d.topic);row('Ответственный',d.owner);
- }else{
-  status.append(el('b','Новая заявка № '+d.n),el('p',d.person+' · '+d.topic),el('p',d.msg,'sample'),el('p','Получатель — '+d.owner.toLowerCase()+'. В демо сообщение остаётся здесь.','fineprint'))
+function purchase(left,order,approved){
+ const panel=el('div','','pipeline');
+ const title=el('b',!order.length?'Запасов хватает':approved?'Задача для закупщика':'Заявка на согласование','flow-label');
+ title.tabIndex=-1;
+ panel.append(title);
+ if(order.length){
+  panel.append(el('p',approved?'Управляющий согласовал заявку. Закупщик получил в Telegram список на завтра.':'К следующей смене нужно докупить'));
+  for(const {item,qty,unit} of order){
+   const line=el('div','','stock-row');
+   line.append(el('span',item),el('b',qty+' '+unit));
+   panel.append(line)
+  }
+ }else panel.append(el('p','Остатки по всем позициям в норме. Заявка на закупку не нужна.'));
+ const actions=el('div','','flow-actions');
+ if(order.length&&!approved){
+  const confirm=el('button','Согласовать','cta');
+  confirm.onclick=()=>purchase(left,order,true);
+  actions.append(confirm)
  }
- const advance=el('button',step===3?'Новый пример ↻':'Далее →','cta');
- advance.onclick=()=>step===3?formStep(order%3):stage(step+1,d);
- buttons.append(advance);
- const prev=el('button',step===1?'К форме':'← Назад','soft-button');
- prev.onclick=()=>step===1?formStep():stage(step-1,d);buttons.append(prev);
- flow.append(label,meter,status,buttons);
- if(step<3&&!quiet()&&mode==='auto'){
-  const hold=el('button','Пауза','soft-button');hold.onclick=()=>{cancel();hold.remove()};buttons.append(hold);
-  job=setTimeout(()=>{if(!document.hidden&&!quiet()&&mode==='auto'&&!q('dialog[open]'))stage(step+1,d);else hold.remove()},3200)
- }
+ const edit=el('button',approved?'Начать заново':'Изменить остатки','soft-button');
+ edit.onclick=()=>{stockForm(approved?undefined:left);q('input',flow).focus()};
+ actions.append(edit);
+ flow.replaceChildren(panel,actions);
+ title.focus()
 }
-formStep();
+stockForm();
 const benefits=q('#benefits'),cover=q('.guard-model'),surface=q('.art',cover);
 let shield,inView=false;
 if(GK_SHIELD)surface.style.backgroundImage='url("'+GK_SHIELD+'")';
 function motion(){
- if(quiet()){cancel();q('.flow-actions button:nth-child(3)',flow)?.remove()}
  if(inView&&!shield&&(!quiet()||!GK_SHIELD)){
   try{shield=mountArt(cover,5,true)}catch{}
   if(shield){surface.style.backgroundImage='none';surface.classList.add('mounted')}

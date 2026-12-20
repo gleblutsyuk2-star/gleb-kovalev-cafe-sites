@@ -14,14 +14,12 @@ h3{font-size:clamp(22px,2.1vw,42px)}
 .out,.more,.back{display:inline-flex;font-size:clamp(16px,1.22vw,25px);font-weight:550;letter-spacing:-.02em;gap:.7em;width:fit-content;padding:11px 0;line-height:1.35}
 .out svg,.tile svg,.row svg{width:1.05em;flex:none;transition:transform .19s}
 .out span,.more span{font-size:1.36em;line-height:1}
-.stack{display:grid;gap:clamp(50px,14vh,185px)}
+.stack{display:grid;grid-auto-rows:1fr;gap:clamp(44px,9svh,110px);isolation:isolate}
 .stackcard,.single{background:var(--paper);border:2px solid var(--ink);border-radius:28px;box-shadow:5px 5px var(--ink);display:grid;grid-template-columns:37% 1fr;gap:3vw;padding:clamp(22px,3vw,72px);align-items:stretch}
-.stackcard{position:sticky;top:calc(6svh + var(--i)*16px)}
 .story{display:flex;flex-direction:column;justify-content:space-between;align-items:start;gap:2.9vw}
 .story p,.services p,.intro{margin:1em 0 0;font-size:clamp(16px,1.32vw,29px);line-height:1.46;letter-spacing:-.015em;max-width:29em}
 .sector{margin-top:.7em;color:#595856;font-size:clamp(15px,1.1vw,24px)}
 .tag{font-size:clamp(14px,1vw,21px);font-weight:550;gap:1em;color:#4b4a47}
-.no{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;padding-right:1em;border-right:1px solid currentColor}
 .options{gap:2vw;flex-wrap:wrap;justify-content:start}
 .more{border-bottom:1px solid;padding-block:6px}
 .preview{display:flex;align-items:center;justify-content:center;aspect-ratio:1.77;width:100%;border-radius:16px;background:#e6e3da;overflow:hidden;padding:0 4%}
@@ -83,7 +81,6 @@ details[open] summary:after{content:'−'}
  .out:hover svg,.tile:hover svg,.row:hover svg{transform:translate(3px,-3px)}
  .more:hover,.out:hover,.back:hover,.row:hover h3{text-decoration:underline;text-underline-offset:.25em}
 }
-@media(max-height:650px),(min-aspect-ratio:2/1),(prefers-reduced-motion:reduce){.stackcard{position:relative;top:0}.stack{gap:44px}}
 @media(max-width:1050px){
  .story h3{font-size:2.22vw}.story p{font-size:16px}.story{gap:1.8vw}
  .options{gap:1.6vw}.out,.more{font-size:15px}
@@ -97,7 +94,7 @@ details[open] summary:after{content:'−'}
  h2,#about h2{font-size:clamp(29px,8.3vw,76px)}
  .heading h2{max-width:10em}
  .stackcard,.single{grid-template-columns:minmax(0,1fr);padding:clamp(16px,4.6vw,35px);gap:22px;border-radius:23px}
- .stackcard{position:relative;top:0}
+ .stackcard{grid-template-rows:auto 1fr}
  .stack{gap:36px}
  .show{grid-row:1}
  .select{margin-top:13px}
@@ -106,8 +103,7 @@ details[open] summary:after{content:'−'}
  .story p{margin-top:12px;max-width:34em}
  .options,.detail .options{width:100%;gap:0 1em;justify-content:space-between}
  .out,.more{font-size:15px;gap:.48em}
- .show[data-device=mobile] .preview{aspect-ratio:auto;padding-block:14px}
- .show[data-device=mobile] .mobile{width:min(65%,236px)}
+ .workpage .show[data-device=mobile] .preview{aspect-ratio:auto;padding-block:14px}
  .services{grid-template-columns:1fr;gap:26px;margin-top:36px}
  .services article{padding:clamp(18px,5vw,34px);border-radius:23px}
  .services h3{font-size:clamp(19px,5.1vw,38px)}.web h3{font-size:clamp(28px,7vw,46px)}

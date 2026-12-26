@@ -12,12 +12,12 @@ if not re.fullmatch(r'https?://[A-Za-z0-9.-]+(:\d+)?',origin):
  raise ValueError('GK_ORIGIN должен быть полным адресом без пути')
 pages={
  'home':('/','Глеб Ковалёв — сайты, боты и автоматизации','Сайты под ключ, боты для работы с клиентами и автоматизации с ИИ. Смотрите проекты, попробуйте демо и обсудите задачу напрямую с разработчиком.'),
- 'projects':('/projects/','Проекты — Глеб Ковалёв','Пять концептов сайтов для бизнеса. Сравните интерфейсы на компьютере и телефоне, изучите выбор структуры и дизайна.'),
+ 'projects':('/projects/','Проекты — Глеб Ковалёв','Пять сайтов для бизнеса. Сравните интерфейсы на компьютере и телефоне, изучите выбор структуры и дизайна.'),
  'brief':('/brief/','Бриф на проект — Глеб Ковалёв','Подготовьте описание сайта, бота или автоматизации за четыре шага. Сохраните ответы в файл или отправьте текст в Telegram.'),
  'privacy':('/privacy/','Данные и формы — Глеб Ковалёв','Как устроены подготовка заявки, локальное сохранение черновика и интерактивные демонстрации.')
 }
 for slug,title,sector,kind,s,link in sites:
- pages['project-'+slug]=('/projects/'+slug+'/',title+' — '+kind.lower()+' · Глеб Ковалёв',sector+'. Концепт для портфолио. '+s)
+ pages['project-'+slug]=('/projects/'+slug+'/',title+' — '+kind.lower()+' · Глеб Ковалёв',sector+'. '+s)
 for (slug,key,title,summary,prices,tail,prep),url in zip(services,('sayty','boty','avtomatizatsiya')):
  pages[slug]=('/uslugi/'+url+'/',title+' от '+prices[0][1]+' ₽ — Глеб Ковалёв',summary)
 routes={'origin':origin,'urls':{k:v[0] for k,v in pages.items()},'byPath':{v[0]:k for k,v in pages.items()},'titles':{k:v[1] for k,v in pages.items()},'descriptions':{k:v[2] for k,v in pages.items()}}

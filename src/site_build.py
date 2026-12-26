@@ -19,7 +19,6 @@ def layers(slug,name):
 def feature(i):
  slug,name,sector,kind,s,link=sites[i]
  return f'''<article class="stackcard" style="--i:{i}"><div class="story">
- <div class="tag">Концепт</div>
  <div><h3>{name}</h3><div class="sector">{sector} · {kind.lower()}</div><p>{s}</p></div>
  <div class="options"><a class="more" href="#project-{slug}">О проекте <span aria-hidden="true">→</span></a>
  <a class="out" {ext} href="{live(link)}">Открыть сайт {arrow}</a></div></div>{screens(slug,name)}</article>'''
@@ -56,13 +55,13 @@ def service(item):
 def gallery():
  items=[]
  for i,(slug,name,sector,kind,s,link) in enumerate(sites):
-  items.append(f'''<a href="#project-{slug}" class="tile" data-group="{'company' if slug in ('forge','drivepro') else 'cafe'}"><div class="tilepic" style="--mat:{mats[slug]}"><span class="window">{layers(slug,name)}</span></div><div><h3>{name}</h3>{arrow}</div><span>{sector} · Концепт</span></a>''')
+  items.append(f'''<a href="#project-{slug}" class="tile" data-group="{'company' if slug in ('forge','drivepro') else 'cafe'}"><div class="tilepic" style="--mat:{mats[slug]}"><span class="window">{layers(slug,name)}</span></div><div><h3>{name}</h3>{arrow}</div><span>{sector}</span></a>''')
  return ''.join(items)
-def case_page(slug,title,sector,story,preview,body,cta,nextslug,kind):
+def case_page(slug,title,sector,story,preview,body,cta,nextslug):
  extras=''.join(f'<figure><button data-enlarge="{slug}" data-frame="{i+1}" aria-label="Развернуть — {alt}"><img data-img="{slug}-{key}" loading="lazy" alt="{alt}"></button><figcaption>{alt}</figcaption></figure>' for i,(key,alt) in enumerate(sections[slug]))
  return f'''<section id="project-{slug}" class="subpage workpage area" data-gk-theme="light" data-page hidden>
  <a class="back" href="#projects">← Все проекты</a>
- <div class="casegrid"><div><div class="tag">{kind} · {sector}</div><h2>{title}<span>.</span></h2><p class="intro">{story}</p>{cta}</div>{preview}</div>
+ <div class="casegrid"><div><div class="tag">{sector}</div><h2>{title}<span>.</span></h2><p class="intro">{story}</p>{cta}</div>{preview}</div>
  <div class="facts">{body}</div>
  <div class="case-shots">{extras}</div>
  <div class="casefoot"><a href="#brief" data-start="site" data-idea="Сайт по примеру «{title}»" class="cta">Хочу похожий сайт <span>→</span></a><a href="#project-{nextslug}" class="out">Следующий проект <span>→</span></a></div></section>'''
@@ -71,7 +70,7 @@ def case_pages():
  slugs=[v[0] for v in sites]+[sites[0][0]]
  for i,(slug,title,sector,kind,story,link) in enumerate(sites):
   body=''.join(f'<article><h3>{label}</h3><p>{text}</p></article>' for label,text in zip(['Задача','Структура','Дизайн'],cases[slug]))
-  pages.append(case_page(slug,title,sector,story,screens(slug,title),body,f'<a class="out" {ext} href="{live(link)}">Открыть сайт {arrow}</a>',slugs[i+1],'Концепт'))
+  pages.append(case_page(slug,title,sector,story,screens(slug,title),body,f'<a class="out" {ext} href="{live(link)}">Открыть сайт {arrow}</a>',slugs[i+1]))
  return ''.join(pages)
 def assets():
  images={}

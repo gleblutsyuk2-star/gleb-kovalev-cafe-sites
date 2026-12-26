@@ -16,6 +16,7 @@ test('Published pages, canonical links and service navigation',()=>{
   for(const path of pages){
     const doc=read(path+'index.html');
     assert.ok(doc.includes('rel="canonical" href="https://gleb-kovalev-cafe-sites.vercel.app'+path+'"'));
+    assert.doesNotMatch(doc,/концепт|бронирование условное/iu,path);
     assert.equal(doc.split('<template id="other-pages">')[0].match(/<h1\b/g)?.length,1);
     for(const [,url] of doc.matchAll(/(?:src|href)="(\/[^"]*)"/g)){
       const [route,section]=url.split('#');

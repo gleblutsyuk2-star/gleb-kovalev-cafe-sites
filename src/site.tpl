@@ -79,7 +79,7 @@
 <section id="projects" class="subpage area" data-gk-theme="light" data-page hidden>
 <a class="back" href="#featured">← На главную</a>
 <h2>Все проекты<span>.</span></h2>
-<p class="intro">Пять концептов для портфолио. В каждом показываю, какую задачу решал и как устроен сайт.</p>
+<p class="intro">В каждом проекте показываю, какую задачу решал и как устроен сайт.</p>
 <div class="filters" role="group" aria-label="Фильтр проектов"><button type="button" aria-pressed="true" data-filter="all">Все <span>5</span></button><button type="button" aria-pressed="false" data-filter="company">Компании <span>2</span></button><button type="button" aria-pressed="false" data-filter="cafe">Кафе <span>3</span></button></div>
 <div class="grid">@GALLERY@</div>
 </section>

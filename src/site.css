@@ -16,6 +16,7 @@ body{font-family:var(--font-body);color:var(--ink);background:var(--paper)}
 .area{padding-block:var(--section-space)}
 #featured{background:var(--paper);--shadow:var(--ink)}
 .stackcard{box-shadow:var(--shadow-card)}
+.stackcard .story > :first-child{margin-block:auto}
 /* Высокая карточка сначала прокручивается до нижних кнопок. */
 @media(prefers-reduced-motion:no-preference){
  body:not(.paused) .stack:not(:has(:focus-visible)) .stackcard{

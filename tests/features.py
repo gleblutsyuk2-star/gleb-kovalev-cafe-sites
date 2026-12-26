@@ -11,7 +11,7 @@ def check_stack(page, width, height):
     }""")
     cards = page.locator('.stackcard')
     assert cards.locator('h3').all_text_contents() == ['FORGE', 'Переговорка', 'DrivePro']
-    assert cards.locator('.tag').all_text_contents() == ['Концепт'] * 3
+    assert cards.locator('.tag').count() == 0
     page.evaluate("""async () => {
         const grid = document.querySelector('.stack');
         const top = grid.getBoundingClientRect().top + scrollY;
